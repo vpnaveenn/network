@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Keyword Analysis Tool{% endblock %}
+{% block content %}
+    <h1>Keyword Analysis Tool</h1>
+    <p>Enter a keyword to get related keywords and trending searches from Etsy.</p>
+    <form method="POST" action="{{ url_for('keyword_analysis.index') }}">
+        <label for="keyword">Enter a keyword:</label>
+        <input type="text" name="keyword" id="keyword" required>
+        <button type="submit">Analyze Keyword</button>
+    </form>
+{% endblock %}

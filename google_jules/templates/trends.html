@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Google Trends Niche Finder</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Google Trends for "{{ keyword }}"</h1>
+    <a href="/">Back</a>
+    <div style="width: 75%;">
+        <canvas id="trendsChart"></canvas>
+    </div>
+
+    <script>
+        var ctx = document.getElementById('trendsChart').getContext('2d');
+        var chartData = {{ chart_data|tojson }};
+        var trendsChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: chartData.labels,
+                datasets: [{
+                    label: 'Trend',
+                    data: chartData.values,
+                    backgroundColor: 'rgba(0, 123, 255, 0.5)',
+                    borderColor: 'rgba(0, 123, 255, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

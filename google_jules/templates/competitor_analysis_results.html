@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Competitor Analysis Results{% endblock %}
+{% block content %}
+    <h1>Analysis for {{ results.url }}</h1>
+    <a href="{{ url_for('competitor_analysis.index') }}">Back to Tool</a>
+
+    <h2>Shop Name: {{ results.shop_name }}</h2>
+
+    <h3>Estimated Product Count:</h3>
+    <p>{{ results.product_count }}</p>
+{% endblock %}

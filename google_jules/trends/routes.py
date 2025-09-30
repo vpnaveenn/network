@@ -1,9 +1,8 @@
-from flask import Flask, render_template, request
+from flask import render_template, request, redirect, url_for
 from pytrends.request import TrendReq
+from . import trends
 
-app = Flask(__name__)
-
-@app.route('/', methods=['GET', 'POST'])
+@trends.route('/', methods=['GET', 'POST'])
 def index():
     if request.method == 'POST':
         try:
@@ -15,12 +14,13 @@ def index():
             if data.empty:
                 return render_template('error.html', message=f"No data found for the keyword: {keyword}")
 
-            data = data.to_html()
-            return render_template('trends.html', data=data)
+            # Prepare data for Chart.js
+            chart_data = {
+                'labels': data.index.strftime('%Y-%m-%d').tolist(),
+                'values': data[keyword].tolist()
+            }
+            return render_template('trends.html', chart_data=chart_data, keyword=keyword)
         except Exception as e:
             return render_template('error.html', message=f"An error occurred: {str(e)}")
 
-    return render_template('index.html')
-
-if __name__ == '__main__':
-    app.run(debug=True)
+    return redirect(url_for('main.index'))

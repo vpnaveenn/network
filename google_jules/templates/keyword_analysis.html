@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Keyword Analysis Results</title>
+</head>
+<body>
+    <h1>Analysis for "{{ results.keyword }}"</h1>
+    <a href="/keyword-analysis/">Back to Tool</a>
+
+    <h2>Related Keywords</h2>
+    <ul>
+        {% for kw in results.related_keywords %}
+        <li>{{ kw }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Trending Searches</h2>
+    <ul>
+        {% for trend in results.trending_searches %}
+        <li>{{ trend }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

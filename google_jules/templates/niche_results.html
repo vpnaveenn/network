@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Niche Recommendations</title>
+</head>
+<body>
+    <h1>Niche Recommendations for "{{ results.interests }}"</h1>
+    <a href="/niche-assistant/">Back to Tool</a>
+
+    {% for niche in results.recommendations %}
+    <hr>
+    <h2>{{ niche.niche }}</h2>
+    <p><strong>Demand:</strong> {{ niche.demand }}</p>
+    <p><strong>Competition:</strong> {{ niche.competition }}</p>
+    <h3>Example Keywords:</h3>
+    <ul>
+        {% for keyword in niche.keywords %}
+        <li>{{ keyword }}</li>
+        {% endfor %}
+    </ul>
+    {% endfor %}
+</body>
+</html>

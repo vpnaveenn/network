@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Competitor Analysis Tool{% endblock %}
+{% block content %}
+    <h1>Competitor Analysis Tool</h1>
+    <p>Enter a competitor's shop URL to analyze their products and pricing.</p>
+    <form method="POST" action="{{ url_for('competitor_analysis.index') }}">
+        <label for="competitor_url">Competitor URL:</label>
+        <input type="url" name="competitor_url" id="competitor_url" required>
+        <button type="submit">Analyze Competitor</button>
+    </form>
+{% endblock %}
